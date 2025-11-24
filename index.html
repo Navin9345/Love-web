@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Name-Based Quotes</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f3f7ff, #e0e7ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Smooth fade + slide animation */
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Glow animation */
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px rgba(76,125,255,0.2); }
+      50% { box-shadow: 0 0 20px rgba(76,125,255,0.6); }
+      100% { box-shadow: 0 0 10px rgba(76,125,255,0.2); }
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      width: 380px;
+      border-radius: 20px;
+      animation: fadeSlide 0.8s ease-out;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    h2 {
+      animation: float 3s infinite ease-in-out;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #4c7dff;
+      outline: none;
+      animation: glow 1.5s infinite;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #4c7dff;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: #3a63d6;
+    }
+
+    .quote-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #eef3ff;
+      font-size: 18px;
+      display: none;
+      animation: fadeSlide 0.6s ease-out;
+    }
+  @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.8; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Enter Your Name</h2>
+    <input type="text" id="nameInput" placeholder="Type your name..." />
+    <button onclick="showQuote()">Show Quote</button>
+
+    <div class="quote-box" id="quoteBox"></div>
+  </div>
+
+  <script>
+    const quotes = {
+      "preethi": "The only person to prioritise me...backed me in all situations, had faith in me, miss you so much...hope this distance between us ends soon...craving for your voice and your words...🥺❤️",
+      "pritha": "The only person to prioritise me...backed me in all situations, had faith in me, miss you so much...hope this distance between us ends soon...craving for your voice and your words...🥺❤️",
+      "jeya pritha": "The only person to prioritise me...backed me in all situations, had faith in me, miss you so much...hope this distance between us ends soon...craving for your voice and your words...🥺❤️"
+    };
+
+    function showQuote() {
+      const name = document.getElementById('nameInput').value.trim().toLowerCase();
+      const box = document.getElementById('quoteBox');
+      const card = document.querySelector('.card');
+      const body = document.body;
+
+      if (quotes[name]) {
+        box.style.display = 'block';
+        box.innerHTML = quotes[name];
+      } else {
+        box.style.display = 'block';
+        box.innerHTML = "No quote found! But you're awesome anyway 😄";
+      }
+
+      // Apply love theme
+      body.style.background = "linear-gradient(135deg, #ffdde1, #ee9ca7)";
+      card.style.background = "rgba(255, 255, 255, 0.85)";
+      card.style.backdropFilter = "blur(6px)";
+      card.style.boxShadow = "0 8px 25px rgba(255, 100, 130, 0.4)";
+
+      // Add floating hearts
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤️';
+        heart.style.position = 'fixed';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = 100 + 'vh';
+        heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+        heart.style.opacity = 0.7;
+        heart.style.animation = `floatUp ${3 + Math.random() * 3}s linear forwards`;
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+    } else {
+        box.style.display = 'block';
+        box.innerHTML = "No quote found! But you're awesome anyway 😄";
+      }
+    }
+  </script>
+
+</body>
+</html>
